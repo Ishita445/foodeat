@@ -7,12 +7,18 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "vitest",
+    "e2e": "node tests/selenium/test.js"
   },
   "dependencies": {
+    "axios": "^1.13.6",
+    "framer-motion": "^12.38.0",
+    "my-project": "file:",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-icons": "^5.3.0"
+    "react-icons": "^5.3.0",
+    "react-router-dom": "^7.13.2"
   },
   "devDependencies": {
     "@eslint/js": "^9.11.1",
@@ -27,6 +33,12 @@
     "globals": "^15.9.0",
     "postcss": "^8.4.47",
     "tailwindcss": "^3.4.13",
-    "vite": "^5.4.8"
+    "vite": "^5.4.8",
+    "vitest": "^2.1.1",
+    "jsdom": "^25.0.1",
+    "@vitest/ui": "^2.1.1",
+    "selenium-webdriver": "^4.25.0",
+    "@testing-library/react": "^16.0.1",
+    "@testing-library/jest-dom": "^6.5.0"
   }
 }

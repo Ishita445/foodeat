@@ -5,9 +5,10 @@
 1. **[DONE]** Added 'start' and 'dev' scripts to `server/package.json`.
 2. **[DONE]** Created `server/.env` with default configurations.
 3. **[DONE]** Updated all frontend API calls to `http://127.0.0.1:5000`.
-4. **[DONE]** Configured CI/CD with GitHub Actions (`.github/workflows/ci.yml`).
-5. **[DONE]** Integrated Vitest for frontend unit testing (`src/tests/sanity.test.jsx`).
-6. **[DONE]** Integrated Jest for backend unit testing (`server/package.json`).
+4. **[DONE]** Enhanced CI/CD with E2E (Selenium) and Docker Publishing (GHCR).
+5. **[DONE]** Optimized CI/CD Pipeline (Docker Cache, Parallel Jobs, Readiness Checks).
+6. **[DONE]** Integrated Security Analysis (CodeQL) and Automated Maintenance (Dependabot).
+7. **[DONE]** Integrated Vitest for frontend unit testing (`src/tests/sanity.test.jsx`).
 7. **[DONE]** Integrated Selenium for end-to-end testing (`tests/selenium/test.js`).
 8. **[PENDING]** Install backend dependencies (`cd server && npm install`).
 9. **[PENDING]** Start MongoDB locally (if not running).

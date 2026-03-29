@@ -11,7 +11,7 @@ app.use('/api/auth', authRoutes);
 describe('Backend Auth API Tests', () => {
     beforeAll(async () => {
         // Connect to a local test database
-        const url = `mongodb://127.0.0.1/foodeat_test`;
+        const url = process.env.MONGO_URI || `mongodb://127.0.0.1/foodeat_test`;
         await mongoose.connect(url);
     });
 

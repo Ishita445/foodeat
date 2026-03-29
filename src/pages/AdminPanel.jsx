@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import axios from "axios";
 import API_BASE_URL from "../config";
 import { motion } from "framer-motion";
@@ -10,14 +10,7 @@ const AdminPanel = () => {
 
   const token = localStorage.getItem("token");
 
-  useEffect(() => {
-    if (token) {
-      fetchReservations();
-      fetchOrders();
-    }
-  }, [token]);
-
-  const fetchReservations = async () => {
+  const fetchReservations = useCallback(async () => {
     try {
       const res = await axios.get(`${API_BASE_URL}/api/admin/reservations`, {
         headers: { Authorization: token }
@@ -26,9 +19,9 @@ const AdminPanel = () => {
     } catch (error) {
       console.error("Error fetching reservations", error);
     }
-  };
+  }, [token]);
 
-  const fetchOrders = async () => {
+  const fetchOrders = useCallback(async () => {
     try {
       const res = await axios.get(`${API_BASE_URL}/api/orders`, {
         headers: { Authorization: token }
@@ -37,7 +30,14 @@ const AdminPanel = () => {
     } catch (error) {
       console.error("Error fetching orders", error);
     }
-  };
+  }, [token]);
+
+  useEffect(() => {
+    if (token) {
+      fetchReservations();
+      fetchOrders();
+    }
+  }, [token, fetchReservations, fetchOrders]);
 
   const updateReservationStatus = async (id, status) => {
     try {

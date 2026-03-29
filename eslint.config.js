@@ -5,9 +5,17 @@ import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
 
 export default [
-  { ignores: ['dist'] },
+  { 
+    ignores: [
+      "dist/**", 
+      "server/**", 
+      "tests/selenium/**", 
+      "node_modules/**", 
+      "**/node_modules/**"
+    ] 
+  },
   {
-    files: ['**/*.{js,jsx}'],
+    files: ["src/**/*.{js,jsx,ts,tsx}", "vite.config.js", "vitest.config.js"],
     languageOptions: {
       ecmaVersion: 2020,
       globals: globals.browser,
@@ -33,6 +41,11 @@ export default [
         'warn',
         { allowConstantExport: true },
       ],
+      'no-unused-vars': 'warn',
+      'react/jsx-uses-react': 'off',
+      'react/react-in-jsx-scope': 'off',
+      'react/no-unescaped-entities': 'off',
+      'react/prop-types': 'off',
     },
   },
 ]

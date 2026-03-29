@@ -1,4 +1,3 @@
-import React from "react";
 import Profile from "../../assets/profile.png";
 import { IoIosArrowDown } from "react-icons/io";
 import { Link, useNavigate } from "react-router-dom";

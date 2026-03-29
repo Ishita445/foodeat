@@ -1,4 +1,3 @@
-import React from "react";
 import Image1 from "../../assets/3.png";
 import Image2 from "../../assets/4.png";
 import Image3 from "../../assets/5.png";
